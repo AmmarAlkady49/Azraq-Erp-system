@@ -1,0 +1,18 @@
+
+default_platform(:android)
+
+platform :android do
+  desc "Distribute a new beta build to Firebase App Distribution"
+  lane :distribute do
+    sh "flutter clean"
+    sh "flutter build apk --release --flavor development -t lib/main_development.dart --no-tree-shake-icons"
+    firebase_app_distribution(
+    app: "1:198436126801:android:624b0c621bc737fec13870",
+    firebase_cli_token: ENV["FIREBASE_CLI_TOKEN"],
+    android_artifact_type: "APK",
+    android_artifact_path: "../build/app/outputs/flutter-apk/app-development-release.apk",
+    testers: "ammaralkady987654@gmail.com",
+    release_notes: "New beta build is available. Please test the latest features and provide feedback.",
+  )
+  end
+end
