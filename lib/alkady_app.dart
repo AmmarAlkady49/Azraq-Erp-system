@@ -17,8 +17,6 @@ class AlkadyApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (_, child) {
         return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: 'برنامج حسابات القاضي',
           locale: const Locale('ar'),
           supportedLocales: const [Locale('en'), Locale('ar')],
           localizationsDelegates: [
@@ -26,7 +24,13 @@ class AlkadyApp extends StatelessWidget {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          theme: ThemeData(primaryColor: AppColors.primary),
+          debugShowCheckedModeBanner: false,
+          title: 'برنامج حسابات القاضي',
+          theme: ThemeData(
+            primaryColor: AppColors.primary,
+            scaffoldBackgroundColor: Colors.white,
+            fontFamily: "Cairo",
+          ),
           onGenerateRoute: AppRouter.onGenerateRoute,
           initialRoute: AppRoutes.home,
         );
