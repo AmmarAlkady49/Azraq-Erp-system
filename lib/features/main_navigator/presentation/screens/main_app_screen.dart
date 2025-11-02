@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
 import '../../../../core/helpers/responsive_helper.dart';
+import '../../../settings/presentation/screens/settings_screen.dart';
 import '../../data/models/nav_item_model.dart';
 import '../widgets/mobile_bottom_nav_bar_widget.dart';
-import '../widgets/web_sidebar_widget.dart' hide MobileBottomNavBarWidget;
+import '../widgets/web_sidebar_widget.dart';
 
 class MainAppScreen extends StatefulWidget {
   const MainAppScreen({super.key});
@@ -20,7 +21,7 @@ class _MainAppScreenState extends State<MainAppScreen> {
     Center(child: Text('الرئيسية', style: TextStyle(fontSize: 24))),
     Center(child: Text('العمل اليومي', style: TextStyle(fontSize: 24))),
     Center(child: Text('التقارير', style: TextStyle(fontSize: 24))),
-    Center(child: Text('الإعدادات', style: TextStyle(fontSize: 24))),
+    SettingsScreen(),
   ];
 
   final List<NavItemModel> _navItems = [
@@ -49,9 +50,7 @@ class _MainAppScreenState extends State<MainAppScreen> {
                 });
               },
             ),
-            Expanded(
-              child: _pages[_selectedIndex],
-            ),
+            Expanded(child: _pages[_selectedIndex]),
           ],
         ),
       );
