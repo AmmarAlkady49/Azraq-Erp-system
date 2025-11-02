@@ -6,11 +6,29 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class MainAppBarForMobile extends StatelessWidget
     implements PreferredSizeWidget {
   final String title;
-  const MainAppBarForMobile({super.key, required this.title});
+  final bool? showBackButton;
+  const MainAppBarForMobile({
+    super.key,
+    required this.title,
+    this.showBackButton = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      leading: showBackButton == true
+          ? IconButton(
+              icon: Icon(
+                Icons.arrow_back_ios_new_rounded,
+                size: 24.sp,
+                color: Colors.white,
+              ),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            )
+          : null,
+      automaticallyImplyLeading: showBackButton ?? false,
       title: Text(title),
       titleTextStyle: AppTextStyles.font20BlackW700.copyWith(
         color: Colors.white,

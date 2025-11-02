@@ -1,45 +1,45 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_2/core/helpers/extentions.dart';
-import 'package:flutter_application_2/core/helpers/spacing.dart';
-import 'package:flutter_application_2/core/routes/app_routes.dart';
-import 'package:flutter_application_2/core/theme/app_text_styles.dart';
 import 'package:flutter_application_2/core/widgets/main_app_bar_for_mobile.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_application_2/core/helpers/responsive_helper.dart';
+import 'package:flutter_application_2/core/widgets/web_header.dart';
+import 'package:flutter_application_2/features/settings/presentation/widgets/settings_screen_content_widget.dart';
 import 'package:iconsax/iconsax.dart';
-
-import '../widgets/list_tile_card_setting_widget.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: MainAppBarForMobile(title: "الإعدادات"),
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.0.w, vertical: 18.0.h),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(width: double.infinity),
-              Text(
-                'عام',
-                style: AppTextStyles.font16BlackW600.copyWith(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.sp,
+    bool isWeb = ResponsiveHelper.isWeb(context);
+
+    if (isWeb) {
+      return Scaffold(
+        backgroundColor: Colors.grey[50],
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                WebHeader(title: "الإعدادات", leadingIcon: Iconsax.setting_2),
+                // Settings Content
+                Container(
+                  constraints: BoxConstraints(maxWidth: 800),
+                  child: SettingsScreenContentWidget(isWeb: isWeb),
                 ),
-              ),
-              verticalSpace(12),
-              ListTileCardSettingWidget(
-                title: 'إدخال البيانات الاساسية',
-                leadingIcon: Iconsax.personalcard,
-                onTap: () => context.pushNamed(AppRoutes.enteringBasicData),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    } else {
+      return Scaffold(
+        backgroundColor: Colors.grey[50],
+        appBar: MainAppBarForMobile(title: "الإعدادات"),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            child: SettingsScreenContentWidget(isWeb: isWeb),
+          ),
+        ),
+      );
+    }
   }
 }

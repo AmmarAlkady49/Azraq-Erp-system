@@ -5,6 +5,7 @@ class ResponsiveHelper {
   static const double mobileBreakpoint = 768;
   static const double tabletBreakpoint = 1024;
   static const double desktopBreakpoint = 1440;
+  static const double maxWidth = 1200;
 
   // Device Type Checks
   static bool isMobile(BuildContext context) {

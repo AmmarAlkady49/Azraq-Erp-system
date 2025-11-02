@@ -33,6 +33,15 @@ class AppTextStyles {
     fontWeight: FontWeight.w500,
   );
 
+  // ========= 14 weight Styles ==========
+
+  static TextStyle font14GreyW400 = const TextStyle(
+    fontSize: 14,
+    fontFamily: AppConstants.fontFamily,
+    color: Colors.grey,
+    fontWeight: FontWeight.w400,
+  );
+
   // ========== 12 weight Styles ==========
   static TextStyle font12BlackW700 = const TextStyle(
     fontSize: 12,
